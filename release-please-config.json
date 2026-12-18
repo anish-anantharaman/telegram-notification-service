@@ -4,7 +4,8 @@
     ".": {
       "release-type": "maven",
       "package-name": "telegram-notification-service",
-      "include-v-in-tag": true
+      "include-v-in-tag": true,
+      "include-component-in-tag": false
     }
   }
 }

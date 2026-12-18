@@ -53,8 +53,8 @@ public class TelegramServiceImpl implements TelegramService {
 
     private ObjectNode buildNotificationRequest(NotificationRequestDto request) {
         String messageFormatter = "<b>%s</b>\n\n<i>%s</i>\n\n%s";
-        String text = messageFormatter.formatted(request.title(),
-                request.subtitle(), request.content());
+        String text = messageFormatter.formatted(escapeHtml(request.title()),
+                escapeHtml(request.subtitle()), escapeHtml(request.content()));
 
         ObjectNode root = objectMapper.createObjectNode();
         root.put(Constants.TelegramConstants.CHAT_ID,request.chatId());
@@ -74,5 +74,14 @@ public class TelegramServiceImpl implements TelegramService {
         replyMarkup.set(Constants.TelegramConstants.INLINE_KEYBOARD, inlineKeyboard);
         root.set(Constants.TelegramConstants.REPLY_MARKUP, replyMarkup);
         return root;
+    }
+
+    private static String escapeHtml(String value) {
+        if (value == null) {
+            return "";
+        }
+        return value.replace("&", "&amp;")
+                .replace("<", "&lt;")
+                .replace(">", "&gt;");
     }
 }

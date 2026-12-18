@@ -1,0 +1,19 @@
+name: Request CodeRabbit review
+
+on:
+  pull_request:
+    types: [opened, reopened, ready_for_review]
+    branches: [main, development]
+
+permissions:
+  pull-requests: write
+
+jobs:
+  request-review:
+    if: ${{ !github.event.pull_request.draft && github.actor != 'dependabot[bot]' && github.actor != 'release-please[bot]' }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Comment to trigger review
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh pr comment "${{ github.event.pull_request.number }}" --repo "${{ github.repository }}" --body "@coderabbitai review"

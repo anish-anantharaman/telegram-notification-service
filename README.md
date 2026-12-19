@@ -56,7 +56,7 @@ git clone -b main https://github.com/anish-anantharaman/telegram-notification-se
 mvn clean install
 
 # Run the unit and integration tests (Optional)
-> Currently, the application has a good tests coverage
+> Currently, the application has good test coverage
 > You can add your own unit or integration tests as needed, and then run:
 mvn test
 
